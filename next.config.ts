@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
   /* config options here */
   poweredByHeader: false,
   cacheComponents: true,
+  experimental: {
+    agentUpgrade: "security",
+  },
   turbopack: {
     rules: {
       "*.css": {
