@@ -3853,7 +3853,7 @@ export default function CalculatorDashboard({
   const setActiveStore = setLocalStore;
   const [activeSubTab, setActiveSubTab] = useState<SubTabId>(initialSubTab);
   const [isStoreMenuOpen, setIsStoreMenuOpen] = useState<boolean>(false);
-  // Centralized Pro entitlement via Clerk & Launch Promo Dec 1 logic
+  // Centralized Pro entitlement via Clerk & Christmas Promo Jan 31, 2027 logic
   const { isPro, isSignedIn, isPromoActive, isExpiredPromoUser } = useProStatus();
   const [isProModalOpen, setIsProModalOpen] = useState<boolean>(false);
   const storeMenuRef = React.useRef<HTMLDivElement>(null);
@@ -4033,12 +4033,12 @@ export default function CalculatorDashboard({
             )}
           </div>
 
-          {/* Launch Special & Pro Status */}
+          {/* Christmas Promo & Pro Status */}
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             {isPro && isPromoActive && (
               <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-950/80 to-teal-950/80 text-emerald-300 border border-emerald-700/60 font-bold text-xs shadow-xs whitespace-nowrap shrink-0">
                 <Crown className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <span className="hidden sm:inline">Pro Unlocked (Free Thru Dec 1)</span>
+                <span className="hidden sm:inline">Pro Unlocked (Free Thru Jan 31)</span>
                 <span className="sm:hidden">Pro Active</span>
               </div>
             )}
@@ -4057,7 +4057,7 @@ export default function CalculatorDashboard({
                 className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-[11px] sm:text-xs shadow-md shadow-emerald-950/40 transition-all cursor-pointer active:scale-95 whitespace-nowrap shrink-0"
               >
                 <Crown className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-                <span className="hidden sm:inline">Unlock Free Pro (Thru Dec 1)</span>
+                <span className="hidden sm:inline">Unlock Free Pro (Thru Jan 31)</span>
                 <span className="sm:hidden">Free Pro</span>
               </button>
             )}

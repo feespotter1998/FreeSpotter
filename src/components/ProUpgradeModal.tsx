@@ -113,7 +113,7 @@ export function ProUpgradeModal({
             <div className="space-y-2 text-center sm:text-left">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-950 text-emerald-400 border border-emerald-800/80">
                 <Sparkles className="w-3.5 h-3.5" />
-                Launch Special &bull; Free Pro Until Dec 1
+                Christmas Promo &bull; Free Pro Until Jan 31, 2027
               </div>
 
               <h2
@@ -129,7 +129,7 @@ export function ProUpgradeModal({
                     Your audit flagged {bleedingCount} cash-bleeding SKUs.{" "}
                   </span>
                 ) : null}
-                Create a free account with Google or email to unlock <strong>100% Ad-Free Pro Mode</strong>, <strong>Unblurred Batch CSV Audits</strong>, and <strong>Executive PDF Reports</strong> completely free through <strong>December 1, 2026</strong>. No credit card required.
+                Create a free account with Google or email to unlock <strong>100% Ad-Free Pro Mode</strong>, <strong>Unblurred Batch CSV Audits</strong>, and <strong>Executive PDF Reports</strong> completely free through <strong>January 31, 2027</strong>. No credit card required.
               </p>
             </div>
 
@@ -196,19 +196,19 @@ export function ProUpgradeModal({
               </div>
 
               <p className="text-center text-[11px] text-zinc-500 pt-1">
-                Zero credit card needed today. Optional $5/mo after Dec 1 if you choose to continue.
+                Zero credit card needed today. Optional $5/mo after Jan 31, 2027 if you choose to continue.
               </p>
             </div>
           </div>
         ) : (
-          /* VIEW B: Paid Subscription Mode (Expired or Post-Dec 1) */
+          /* VIEW B: Paid Subscription Mode (Expired or Post-Jan 31, 2027) */
           <div className="space-y-5">
             {/* Expired Promo Banner if applicable */}
             {isExpiredPromoUser && (
               <div className="p-3 rounded-2xl bg-amber-950/70 border border-amber-800/80 flex items-start gap-2.5 text-xs text-amber-200">
                 <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                 <span>
-                  The Free Launch Promo ended on December 1. Upgrade for $5/mo to restore Ad-Free Pro, unblurred CSV audits, and PDF exports.
+                  The Christmas Promo ended on January 31, 2027. Upgrade for $5/mo to restore Ad-Free Pro, unblurred CSV audits, and PDF exports.
                 </span>
               </div>
             )}

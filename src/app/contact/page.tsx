@@ -154,10 +154,10 @@ export default function ContactPage() {
           <div className="space-y-1 text-center sm:text-left">
             <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs font-bold text-amber-400">
               <Sparkles className="w-4 h-4" />
-              <span>Launch Special Notice</span>
+              <span>Christmas Promo Notice</span>
             </div>
             <p className="text-sm font-semibold text-white">
-              Pro Mode is completely free for all sellers through December 1, 2026!
+              Pro Mode is completely free for all sellers through January 31, 2027!
             </p>
             <p className="text-xs text-zinc-400">
               Enjoy unlimited catalog audits, PDF exports, and price solvers with zero paywall.

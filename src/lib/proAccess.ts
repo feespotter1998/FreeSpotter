@@ -3,8 +3,8 @@
 import { useSyncExternalStore } from "react";
 import { useUser } from "@clerk/nextjs";
 
-// Timestamp for 2026-12-01T23:59:59Z in milliseconds
-export const PROMO_CUTOFF_TIMESTAMP = 1796169599000;
+// Timestamp for 2027-01-31T23:59:59Z in milliseconds
+export const PROMO_CUTOFF_TIMESTAMP = 1801439999000;
 
 const emptySubscribe = () => () => {};
 
@@ -23,7 +23,7 @@ export type ProReason =
   | "anonymous"
   | "paid_subscriber"
   | "revoked_or_cancelled"
-  | "free_promo_until_dec_1"
+  | "free_promo_until_jan_31"
   | "promo_expired_must_pay";
 
 export interface ProStatus {
@@ -35,14 +35,14 @@ export interface ProStatus {
 }
 
 /**
- * Centralized hook to manage Pro entitlement & Launch Promo access.
+ * Centralized hook to manage Pro entitlement & Christmas Promo access.
  *
  * Rules:
  * 1. Anonymous visitors are NEVER Pro (they see ads & blurred CSV rows).
  * 2. If user.publicMetadata?.isPro === true -> always Pro (paid subscriber or admin override).
  * 3. If user.publicMetadata?.isPro === false -> revoked/cancelled, not Pro.
- * 4. If signed in during Promo Window (before/on Dec 1, 2026) -> automatically Pro.
- * 5. After Dec 1, 2026 -> all free promo users expire and must pay to regain Pro.
+ * 4. If signed in during Promo Window (before/on Jan 31, 2027) -> automatically Pro.
+ * 5. After Jan 31, 2027 -> all free promo users expire and must pay to regain Pro.
  */
 export function useProStatus(): ProStatus {
   const { isLoaded, isSignedIn, user } = useUser();
@@ -87,18 +87,18 @@ export function useProStatus(): ProStatus {
     };
   }
 
-  // 3. Free Promo Window (Before/On Dec 1, 2026)
+  // 3. Free Christmas Promo Window (Before/On Jan 31, 2027)
   if (promoActive) {
     return {
       isPro: true,
       isSignedIn: true,
       isPromoActive: true,
       isExpiredPromoUser: false,
-      reason: "free_promo_until_dec_1",
+      reason: "free_promo_until_jan_31",
     };
   }
 
-  // 4. After Dec 1, 2026 -> Promo expired, user must subscribe
+  // 4. After Jan 31, 2027 -> Promo expired, user must subscribe
   return {
     isPro: false,
     isSignedIn: true,
